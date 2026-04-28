@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Practice</title>
+</head>
+
+<body style="margin:0; font-family:Arial; background:#f4f6f8;">
+
+<!-- Navbar -->
+<div style="background:#f59d05; padding:15px;overflow:auto;text-align: center;font-size:30px;font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;">
+    <img src="https://media.licdn.com/dms/image/v2/C4D0BAQEGLq7b_Z3g6w/company-logo_200_200/company-logo_200_200/0/1660642257666/literacy_india_logo?e=2147483647&v=beta&t=8uSwyDOAKljtvEQNNhC9bTfa06Df9BqtJ4il0EbBeQM" height="50" width="48"style="float:left">
+    <a href="index.html" style="color:white; margin-right:15px;text-decoration: none;">Home</a>
+    <a href="module.html" style="color:white; margin-right:15px;text-decoration: none;">Module</a>
+    <a href="practice.html" style="color:white; margin-right:15px;text-decoration: none;">Practice</a>
+    <a href="quiz.html" style="color:white;text-decoration: none;">Quiz</a>
+</div>
+<div style="padding:40px; text-align:center;">
+
+    <h2>Practice Section</h2>
+
+    <!-- QUESTIONS -->
+    <div id="questions" style="max-width:600px; margin:auto;">
+
+        <!-- Question Template -->
+        
+        <div style="background:white; padding:20px; margin:15px; border-radius:10px;">
+            <p><b>1. Which device is used for typing?</b></p>
+            <button onclick="toggleAnswer(1, this)">Show Answer</button>
+            <p id="ans1"></p>
+        </div>
+
+        <div style="background:white; padding:20px; margin:15px; border-radius:10px;">
+            <p><b>2. Which device displays output?</b></p>
+            <button onclick="toggleAnswer(2, this)">Show Answer</button>
+            <p id="ans2"></p>
+        </div>
+
+        <div style="background:white; padding:20px; margin:15px; border-radius:10px;">
+            <p><b>3. Which device is used to click?</b></p>
+            <button onclick="toggleAnswer(3, this)">Show Answer</button>
+            <p id="ans3"></p>
+        </div>
+
+        <div style="background:white; padding:20px; margin:15px; border-radius:10px;">
+            <p><b>4. Which device gives sound output?</b></p>
+            <button onclick="toggleAnswer(4, this)">Show Answer</button>
+            <p id="ans4"></p>
+        </div>
+
+        <div style="background:white; padding:20px; margin:15px; border-radius:10px;">
+            <p><b>5. What is the brain of the computer?</b></p>
+            <button onclick="toggleAnswer(5, this)">Show Answer</button>
+            <p id="ans5"></p>
+        </div>
+
+        <div style="background:white; padding:20px; margin:15px; border-radius:10px;">
+            <p><b>6. Which device is used to move the pointer?</b></p>
+            <button onclick="toggleAnswer(6, this)">Show Answer</button>
+            <p id="ans6"></p>
+        </div>
+
+        <div style="background:white; padding:20px; margin:15px; border-radius:10px;">
+            <p><b>7. Which device prints documents?</b></p>
+            <button onclick="toggleAnswer(7, this)">Show Answer</button>
+            <p id="ans7"></p>
+        </div>
+
+        <div style="background:white; padding:20px; margin:15px; border-radius:10px;">
+            <p><b>8. Which device is used to input sound?</b></p>
+            <button onclick="toggleAnswer(8, this)">Show Answer</button>
+            <p id="ans8"></p>
+        </div>
+
+        <div style="background:white; padding:20px; margin:15px; border-radius:10px;">
+            <p><b>9. Which device stores data permanently?</b></p>
+            <button onclick="toggleAnswer(9, this)">Show Answer</button>
+            <p id="ans9"></p>
+        </div>
+
+        <div style="background:white; padding:20px; margin:15px; border-radius:10px;">
+            <p><b>10. Which device is used to scan documents?</b></p>
+            <button onclick="toggleAnswer(10, this)">Show Answer</button>
+            <p id="ans10"></p>
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <a href="quiz.html">
+        <button style="padding:10px 20px; background:#f59d05; color:white; border:none; border-radius:5px;">
+            Next → Quiz
+        </button>
+    </a>
+
+</div>
+
+<script>
+
+const answers = {
+    1: "Keyboard",
+    2: "Monitor",
+    3: "Mouse",
+    4: "Speaker",
+    5: "CPU",
+    6: "Mouse",
+    7: "Printer",
+    8: "Microphone",
+    9: "Hard Disk",
+    10: "Scanner"
+};
+
+function toggleAnswer(num, btn){
+    let ans = document.getElementById("ans" + num);
+
+    if(ans.innerHTML === ""){
+        ans.innerHTML = answers[num];
+        btn.innerHTML = "Hide Answer";
+    } else {
+        ans.innerHTML = "";
+        btn.innerHTML = "Show Answer";
+    }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+</head>
+
+<body style="margin:0; font-family:Arial; background:#f4f6f8;">
+
+<!-- Navbar -->
+<div style="background:#f59d05; padding:15px;overflow:auto;text-align: center;font-size:30px;font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;">
+    <img src="https://media.licdn.com/dms/image/v2/C4D0BAQEGLq7b_Z3g6w/company-logo_200_200/company-logo_200_200/0/1660642257666/literacy_india_logo?e=2147483647&v=beta&t=8uSwyDOAKljtvEQNNhC9bTfa06Df9BqtJ4il0EbBeQM" height="50" width="48"style="float:left">
+    <a href="index.html" style="color:white; margin-right:15px;text-decoration: none;">Home</a>
+    <a href="module.html" style="color:white; margin-right:15px;text-decoration: none;">Module</a>
+    <a href="practice.html" style="color:white; margin-right:15px;text-decoration: none;">Practice</a>
+    <a href="quiz.html" style="color:white;text-decoration: none;">Quiz</a>
+</div>
+
+<div style="padding:40px; text-align:center;">
+
+    <h2>Quick Quiz</h2>
+
+    <div style="max-width:600px; margin:auto;">
+
+        <!-- Question 1 -->
+        <div style="background:white; padding:20px; margin:15px; border-radius:10px;">
+            <p><b>1. Which is an input device?</b></p>
+            <button onclick="answer(this, true)">Mouse</button>
+            <button onclick="answer(this, false)">Monitor</button>
+            <button onclick="answer(this, false)">Speaker</button>
+            <p class="result"></p>
+        </div>
+
+        <!-- Question 2 -->
+        <div style="background:white; padding:20px; margin:15px; border-radius:10px;">
+            <p><b>2. Which device shows output?</b></p>
+            <button onclick="answer(this, false)">Keyboard</button>
+            <button onclick="answer(this, true)">Monitor</button>
+            <button onclick="answer(this, false)">Mouse</button>
+            <p class="result"></p>
+        </div>
+
+        <!-- Question 3 -->
+        <div style="background:white; padding:20px; margin:15px; border-radius:10px;">
+            <p><b>3. What is the brain of the computer?</b></p>
+            <button onclick="answer(this, true)">CPU</button>
+            <button onclick="answer(this, false)">Mouse</button>
+            <button onclick="answer(this, false)">Speaker</button>
+            <p class="result"></p>
+        </div>
+
+        <!-- Question 4 -->
+        <div style="background:white; padding:20px; margin:15px; border-radius:10px;">
+            <p><b>4. Which device prints documents?</b></p>
+            <button onclick="answer(this, false)">Monitor</button>
+            <button onclick="answer(this, true)">Printer</button>
+            <button onclick="answer(this, false)">Keyboard</button>
+            <p class="result"></p>
+        </div>
+
+        <!-- Question 5 -->
+        <div style="background:white; padding:20px; margin:15px; border-radius:10px;">
+            <p><b>5. Which device inputs sound?</b></p>
+            <button onclick="answer(this, false)">Speaker</button>
+            <button onclick="answer(this, true)">Microphone</button>
+            <button onclick="answer(this, false)">Monitor</button>
+            <p class="result"></p>
+        </div>
+
+    </div>
+
+    <h3 id="score" style="margin-top:20px;"></h3>
+
+    <br><br>
+
+    <a href="index.html">
+        <button style="padding:10px 20px; background:#f59305; color:white; border:none; border-radius:5px;">
+            Back to Home
+        </button>
+    </a>
+
+</div>
+
+<script>
+
+let score = 0;
+let answered = 0;
+
+function answer(btn, isCorrect){
+    let parent = btn.parentElement;
+    let result = parent.querySelector(".result");
+
+    // prevent multiple clicks
+    if(result.innerHTML !== "") return;
+
+    if(isCorrect){
+        result.innerHTML = "Correct!";
+        result.style.color = "green";
+        score++;
+    } else {
+        result.innerHTML = "Wrong!";
+        result.style.color = "red";
+    }
+
+    answered++;
+
+    if(answered === 5){
+        document.getElementById("score").innerHTML =
+            "Your Score: " + score + " / 5";
+    }
+}
+
+</script>
+
+</body>
+</html>
